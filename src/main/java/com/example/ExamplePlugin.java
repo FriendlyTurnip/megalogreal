@@ -460,7 +460,7 @@ public class ExamplePlugin extends Plugin
 	ItemContainer currbank;
 	ItemContainer prevbank;
 //	Item[] deltapositive;
-//	Item[] deltanegative;a
+//	Item[] deltanegative;
 	List<Item> deltapositive;
 	List<Item> deltanegative;
 	public void compareinventorymemory()
