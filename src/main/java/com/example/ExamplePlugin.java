@@ -40,7 +40,7 @@ import java.util.Set;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Example"
+		name = "Example"
 )
 public class ExamplePlugin extends Plugin
 {
@@ -253,17 +253,17 @@ public class ExamplePlugin extends Plugin
 //
 //		logArea.append(out);
 
-        try {
-            String out = System.currentTimeMillis() + " | " + eventcount + " | " + message;
+		try {
+			String out = System.currentTimeMillis() + " | " + eventcount + " | " + message;
 
-            logWriter.write(out);
-            logWriter.newLine();
-            logWriter.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+			logWriter.write(out);
+			logWriter.newLine();
+			logWriter.flush();
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 
-    }
+	}
 
 
 	private File metaFile = new File(RuneLite.RUNELITE_DIR, "megalog.meta");
@@ -273,24 +273,24 @@ public class ExamplePlugin extends Plugin
 		// TEMPORARY: CREATE META FILE
 //		metaFile.createNewFile();
 
-        try {
+		try {
 // CHECK META FILE
-            if (!metaFile.exists())
-            {
+			if (!metaFile.exists())
+			{
 //			throw new RuntimeException("MEGALOG META FILE MISSING. CALL THE POLICE.");
 
-                JOptionPane.showMessageDialog(
-                        null,
-                        "MEGALOG META FILE MISSING. CALL THE POLICE.",
-                        "FATAL ERROR",
-                        JOptionPane.ERROR_MESSAGE
-                );
+				JOptionPane.showMessageDialog(
+						null,
+						"MEGALOG META FILE MISSING. CALL THE POLICE.",
+						"FATAL ERROR",
+						JOptionPane.ERROR_MESSAGE
+				);
 
-                System.exit(1);
-            }
+				System.exit(1);
+			}
 
 
-            List<String> lines = Files.readAllLines(metaFile.toPath(), StandardCharsets.UTF_8);
+			List<String> lines = Files.readAllLines(metaFile.toPath(), StandardCharsets.UTF_8);
 
 //		List<String> lines = Files.readAllLines(metaFile.toPath());
 
@@ -299,13 +299,13 @@ public class ExamplePlugin extends Plugin
 				throw new RuntimeException("META FILE IS EMPTY. CALL THE POLICE.");
 			}
 
-            String lastLine = lines.get(lines.size() - 1);
+			String lastLine = lines.get(lines.size() - 1);
 
-            String sessionID = lastLine.replaceAll(".*?(\\d{1,5})$", "$1");
+			String sessionID = lastLine.replaceAll(".*?(\\d{1,5})$", "$1");
 
-            int lastSessionID = Integer.parseInt(sessionID);
+			int lastSessionID = Integer.parseInt(sessionID);
 
-            newSessionID = lastSessionID + 1;
+			newSessionID = lastSessionID + 1;
 
 			long time = System.currentTimeMillis();
 
@@ -330,22 +330,22 @@ public class ExamplePlugin extends Plugin
 //                    StandardCharsets.UTF_8,
 //                    StandardOpenOption.APPEND
 //            );
-        } catch (HeadlessException e) {
-            throw new RuntimeException(e);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (NumberFormatException e) {
+		} catch (HeadlessException e) {
+			throw new RuntimeException(e);
+		} catch (IOException e) {
+			throw new RuntimeException(e);
+		} catch (NumberFormatException e) {
 			throw new RuntimeException(e);
 		}
-			catch (Exception e) {
-				JOptionPane.showMessageDialog(
-						null,
-											e,
-						"FATAL ERROR",
-						JOptionPane.ERROR_MESSAGE);
-				throw new Exception(e);
-			}
-        }
+		catch (Exception e) {
+			JOptionPane.showMessageDialog(
+					null,
+					e,
+					"FATAL ERROR",
+					JOptionPane.ERROR_MESSAGE);
+			throw new Exception(e);
+		}
+	}
 
 	public void fileshutinator () throws  Exception
 	{
@@ -459,7 +459,7 @@ public class ExamplePlugin extends Plugin
 	ItemContainer previnv;
 	ItemContainer currbank;
 	ItemContainer prevbank;
-//	Item[] deltapositive;
+	//	Item[] deltapositive;
 //	Item[] deltanegative;
 	List<Item> deltapositive;
 	List<Item> deltanegative;
@@ -541,14 +541,14 @@ public class ExamplePlugin extends Plugin
 			if (item.getId() != -1)
 				itemIds.add(item.getId());
 		}
-blog("here?");
+		blog("here?");
 		for (int id : itemIds)
 		{
 			int previous = previousInventory.count(id);
 			int current = currentInventory.count(id);
 
 			int delta = current - previous;
-blog(String.valueOf(delta));
+			blog(String.valueOf(delta));
 			if (delta != 0)
 			{
 				String name = client.getItemDefinition(id).getName();
