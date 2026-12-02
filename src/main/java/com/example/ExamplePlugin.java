@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameStateChanged;
+import net.runelite.api.events.HitsplatApplied;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.client.RuneLite;
 import net.runelite.client.config.ConfigManager;
@@ -154,6 +155,40 @@ public class ExamplePlugin extends Plugin
 //		String name = InventoryID.
 
 //		String bap = event.
+	}
+
+
+	@Subscribe
+	public void onHitsplatApplied(HitsplatApplied event)
+	{
+
+//		blog(event.toString());
+//		blog(event.getActor().toString() + event.getHitsplat().toString());
+
+//		String out;
+//		Actor actor = event.getActor();
+//		Hitsplat hitsplat = event.getHitsplat();
+//		out = "NAME:" + actor.getName() + " CL:" + actor.getCombatLevel() + " AMT:" + hitsplat.getAmount();
+//		blog(out);
+
+		Hitsplat splat = event.getHitsplat();
+		Actor actor = event.getActor();
+		String out;
+		String source = "";
+		String dead = "";
+
+		if (!splat.isMine()){return;}
+		if (splat.isMine()){source = "You";}
+		if (splat.isOthers()){source = source + "Someone";}
+		if (actor.getHealthRatio() == 0){dead += " Oh dear, you killed it...";}
+		if (actor.getHealthRatio() == -1){dead += " Oh dear, you broke it...";}
+
+		out = "You hit " + actor.getName() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + dead;
+		//oh i forgot to add the logger no wunder it wasnt working oops :/
+		blog(out);
+		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
 	}
 
 
@@ -556,6 +591,9 @@ public class ExamplePlugin extends Plugin
 			}
 		}
 	}
+
+
+	public void congragtulateonspecialnumber(){}
 
 
 //		Path directory = Paths.get("megalog");
