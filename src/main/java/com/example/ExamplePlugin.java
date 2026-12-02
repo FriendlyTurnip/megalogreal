@@ -6,10 +6,8 @@ import javax.swing.*;
 
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
-import net.runelite.api.events.ChatMessage;
-import net.runelite.api.events.GameStateChanged;
-import net.runelite.api.events.HitsplatApplied;
-import net.runelite.api.events.ItemContainerChanged;
+import net.runelite.api.coords.WorldPoint;
+import net.runelite.api.events.*;
 import net.runelite.client.RuneLite;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -189,6 +187,30 @@ public class ExamplePlugin extends Plugin
 		//oh i forgot to add the logger no wunder it wasnt working oops :/
 		blog(out);
 		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
+	}
+
+	@Subscribe
+	public void onAnimationChanged (AnimationChanged event)
+	{
+//		blog("RAW-" + event.toString());
+		Actor a = event.getActor();
+		WorldPoint w = a.getWorldLocation();
+//		blog("RAW-" + a.getAnimation());
+//		blog("RAW-" + a.getName());
+//		blog("RAW-" + w.getX() + "," + w.getY());
+//		Actor actor = event.getActor();
+		Actor actor = a;
+		int id = -1;
+
+		if (actor instanceof NPC)
+		{
+			id = ((NPC) actor).getId();
+		}
+		else if (actor instanceof Player)
+		{
+			id = ((Player) actor).getId();
+		}
+		blog("RAW-" + id + "-" + w.getX() + "," + w.getY() + "-" + a.getName() + "-" + a.getAnimation());
 	}
 
 
@@ -594,6 +616,8 @@ public class ExamplePlugin extends Plugin
 
 
 	public void congragtulateonspecialnumber(){}
+
+	public void checklogsizeandwarnplayeriftoofat(){}
 
 
 //		Path directory = Paths.get("megalog");
