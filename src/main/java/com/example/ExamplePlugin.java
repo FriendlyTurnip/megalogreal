@@ -17,6 +17,8 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.PluginPanel;
+import net.runelite.client.ui.overlay.tooltip.Tooltip;
+import net.runelite.client.ui.overlay.tooltip.TooltipManager;
 import net.runelite.client.util.ImageUtil;
 
 import java.awt.*;
@@ -48,6 +50,11 @@ public class ExamplePlugin extends Plugin
 
 	@Inject
 	private ExampleConfig config;
+
+	//https://youtu.be/xbgQ6xR9NbQ?t=5940 oops
+	//https://youtu.be/xbgQ6xR9NbQ?t=5940 dammit
+	@Inject
+	private TooltipManager tooltipManager;
 
 	@Override
 	protected void startUp() throws Exception
@@ -309,15 +316,116 @@ public class ExamplePlugin extends Plugin
 	@Subscribe
 	public void onStatChanged(StatChanged e)
 	{
-		blog("RAW-SKILL: " + e.toString());
-		blog("SKILL : " + "Your lvl " + e.getLevel() + " -" + e.getSkill().name() + "- has leveled up by -" + e.getXp() + "- glorius points.");
+//		blog("RAW-SKILL: " + e.toString());
+//		blog("SKILL : " + "Your lvl " + e.getLevel() + " -" + e.getSkill().name() + "- has leveled up by -" + e.getXp() + "- glorius points.");
 	}
 
 	@Subscribe
 	public void onOverheadTextChanged(OverheadTextChanged e)
 	{
-		blog("RAW-HEAD: " + e.toString());
-		blog("HEAD: " + e.getActor().getName() + "SCREAMS" + e.getOverheadText());
+//		blog("RAW-HEAD: " + e.toString());
+//		blog("HEAD: " + e.getActor().getName() + "SCREAMS" + e.getOverheadText());
+	}
+
+	@Subscribe
+	public void onPlayerMenuOptionsChanged(PlayerMenuOptionsChanged e)
+	{
+//		blog(e.toString());
+		MenuEntry[] ent = client.getMenu().getMenuEntries();
+//		MenuEntry ent1 = ent[1];
+		MenuEntry ent1 = ent[0];
+
+		NPC npc = ent1.getNpc();
+
+		if (npc != null)
+		{
+			String info =
+					"Name: " + npc.getName() + "\n" +
+							"ID: " + npc.getId() + "\n" +
+							"Index: " + npc.getIndex() + "\n" +
+							"Location: " + npc.getWorldLocation();
+
+			tooltipManager.add
+				(
+//					new Tooltip("Goblin | ID: 123 | Index: 47")
+//					new Tooltip(info)
+//					tooltipManager.add(new Tooltip("Hello!"))
+//					new Tooltip("Hello!")
+					new Tooltip(info)
+			);
+		}
+	}
+
+	public  String bugtip = ";";
+	@Subscribe
+	public void onMenuEntryAdded(MenuEntryAdded e)
+	{
+//		blog(e.toString());
+
+//		blog(e.toString());
+		MenuEntry[] ent = client.getMenu().getMenuEntries();
+//		MenuEntry ent1 = ent[1];
+		MenuEntry ent1 = ent[0];
+
+//		NPC npc = ent1.getNpc();
+        NPC npc = null;
+        try {
+            npc = ent[2].getNpc();
+        } catch (Exception ex) {
+//            throw new RuntimeException(ex);
+			//TODO MMMMMM YUMMMMY EXCEMPTIONS
+        }
+
+        if (npc != null)
+		{
+//			String info =
+			bugtip =
+					"Name: " + npc.getName() + "\n" +
+							"ID: " + npc.getId() + "\n" +
+							"Index: " + npc.getIndex() + "\n" +
+							"Location: " + npc.getWorldLocation();
+
+//			tooltipManager.add
+//					(
+//					new Tooltip("Goblin | ID: 123 | Index: 47")
+//					new Tooltip(info)
+//					tooltipManager.add(new Tooltip("Hello!"))
+//					new Tooltip("Hello!")
+//							new Tooltip(info)
+//					);
+//			bugtip = ent1.toString();
+//			bugtip = ent0.toString();
+//			bugtip = ent1.toString();
+		}
+
+
+
+//		@Subscribe
+//		public void onMenuEntryAdded(MenuEntryAdded e)
+//		{
+//			MenuEntry[] ent = client.getMenu().getMenuEntries();
+//
+//			bugtip = "Entries: " + ent.length;
+//
+//			for (int i = 0; i < ent.length; i++)
+//			{
+//				bugtip += /*"\n"*/ "<br>" + i + ": " + ent[i].toString();
+//			}
+//		}
+	}
+
+	@Subscribe
+	public void onClientTick(ClientTick e)
+	{
+		if (bugtip != null)
+		{
+			tooltipManager.add(new Tooltip(bugtip));
+//			tooltipManager.add(new Tooltip("A;LSDJ;ASJD;LASJD;LAJSD;JSAKL;DJALKSJD"));
+		}
+		else
+		{
+			tooltipManager.add(new Tooltip("A;LSDJ;ASJD;LASJD;LAJSD;JSAKL;DJALKSJD"));
+		}
 	}
 
 
