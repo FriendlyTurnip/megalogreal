@@ -90,7 +90,7 @@ public class ExamplePlugin extends Plugin
 		{
 			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "Eggxample says " + config.greeting(), null);
 
-			blog("GAMESTATE: LOGIN");
+			blog("GAMESTATE: LOGIN ed on wolrd " +client.getWorld() );
 		}
 	}
 
@@ -105,49 +105,50 @@ public class ExamplePlugin extends Plugin
 	public void
 	onItemContainerChanged(ItemContainerChanged event)
 	{
-		String yap = "ITEM: " + event.toString();
-		blog(yap);
-		ItemContainer container = event.getItemContainer();
-//		int id = 93;
-		int id = event.getContainerId();
-		String name = "";
-		for (InventoryID inventory : InventoryID.values())
-		{
-			if (inventory.getId() == id)
-			{
-				name = inventory.name();
-//				blog(name);
-				break;
-			}
-		}
-		String bap = "ITEM: " + name;
-		blog(bap);
-
-		if(id == InventoryID.INVENTORY.getId())
-		{
-			blog("invtest");
+//		return;
+//		String yap = "ITEM: " + event.toString();
+//		blog(yap);
+//		ItemContainer container = event.getItemContainer();
+////		int id = 93;
+//		int id = event.getContainerId();
+//		String name = "";
+//		for (InventoryID inventory : InventoryID.values())
+//		{
+//			if (inventory.getId() == id)
+//			{
+//				name = inventory.name();
+////				blog(name);
+//				break;
+//			}
+//		}
+//		String bap = "ITEM: " + name;
+//		blog(bap);
+//
+//		if(id == InventoryID.INVENTORY.getId())
+//		{
+//			blog("invtest");
+////			previnv = currinv;
+////			currinv = container.getItems();
+//			currinv = container;
+//
+//			previousInventory = previnv;
+//			currentInventory = currinv;
+//			deltaGPT();
 //			previnv = currinv;
-//			currinv = container.getItems();
-			currinv = container;
-
-			previousInventory = previnv;
-			currentInventory = currinv;
-			deltaGPT();
-			previnv = currinv;
-		}
-
-		if(id == InventoryID.BANK.getId())
-		{
+//		}
+//
+//		if(id == InventoryID.BANK.getId())
+//		{
+////			prevbank = currbank;
+//			currbank = container;
+//
+//			previousInventory = prevbank;
+//			currentInventory = currbank;
+//			deltaGPT();
 //			prevbank = currbank;
-			currbank = container;
-
-			previousInventory = prevbank;
-			currentInventory = currbank;
-			deltaGPT();
-			prevbank = currbank;
-
-		}
-
+//
+//		}
+//
 //		InventoryID inv = InventoryID.values()[event.getContainerId()];
 //		String name = InventoryID.name();
 //		String name = InventoryID.
@@ -159,7 +160,7 @@ public class ExamplePlugin extends Plugin
 	@Subscribe
 	public void onHitsplatApplied(HitsplatApplied event)
 	{
-
+//return;
 //		blog(event.toString());
 //		blog(event.getActor().toString() + event.getHitsplat().toString());
 
@@ -168,50 +169,158 @@ public class ExamplePlugin extends Plugin
 //		Hitsplat hitsplat = event.getHitsplat();
 //		out = "NAME:" + actor.getName() + " CL:" + actor.getCombatLevel() + " AMT:" + hitsplat.getAmount();
 //		blog(out);
-
-		Hitsplat splat = event.getHitsplat();
-		Actor actor = event.getActor();
-		String out;
-		String source = "";
-		String dead = "";
-
-		if (!splat.isMine()){return;}
-		if (splat.isMine()){source = "You";}
-		if (splat.isOthers()){source = source + "Someone";}
-		if (actor.getHealthRatio() == 0){dead += " Oh dear, you killed it...";}
-		if (actor.getHealthRatio() == -1){dead += " Oh dear, you broke it...";}
-
-		out = "You hit " + actor.getName() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
-		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
-		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + dead;
-		//oh i forgot to add the logger no wunder it wasnt working oops :/
-		blog(out);
-		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
+//
+//		Hitsplat splat = event.getHitsplat();
+//		Actor actor = event.getActor();
+//		String out;
+//		String source = "";
+//		String dead = "";
+//
+//		if (!splat.isMine()){return;}
+//		if (splat.isMine()){source = "You";}
+//		if (splat.isOthers()){source = source + "Someone";}
+//		if (actor.getHealthRatio() == 0){dead += " Oh dear, you killed it...";}
+//		if (actor.getHealthRatio() == -1){dead += " Oh dear, you broke it...";}
+//
+//		out = "You hit " + actor.getName() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+//		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+//		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + dead;
+//		//oh i forgot to add the logger no wunder it wasnt working oops :/
+//		blog(out);
+//		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
 	}
 
 	@Subscribe
 	public void onAnimationChanged (AnimationChanged event)
 	{
-//		blog("RAW-" + event.toString());
-		Actor a = event.getActor();
-		WorldPoint w = a.getWorldLocation();
-//		blog("RAW-" + a.getAnimation());
-//		blog("RAW-" + a.getName());
-//		blog("RAW-" + w.getX() + "," + w.getY());
-//		Actor actor = event.getActor();
-		Actor actor = a;
-		int id = -1;
-
-		if (actor instanceof NPC)
-		{
-			id = ((NPC) actor).getId();
-		}
-		else if (actor instanceof Player)
-		{
-			id = ((Player) actor).getId();
-		}
-		blog("RAW-" + id + "-" + w.getX() + "," + w.getY() + "-" + a.getName() + "-" + a.getAnimation());
+//		return;
+////		blog("RAW-" + event.toString());
+////		Actor a = event.getActor();
+////		Actor a;
+//		WorldPoint w = a.getWorldLocation();
+////		blog("RAW-" + a.getAnimation());
+////		blog("RAW-" + a.getName());
+////		blog("RAW-" + w.getX() + "," + w.getY());
+////		Actor actor = event.getActor();
+//		Actor actor = a;
+//		int id = -1;
+//
+//		if (actor instanceof NPC)
+//		{
+//			id = ((NPC) actor).getId();
+//		}
+//		else if (actor instanceof Player)
+//		{
+//			id = ((Player) actor).getId();
+//		}
+//		blog("RAW-" + id + "-" + w.getX() + "," + w.getY() + "-" + a.getName() + "-" + a.getAnimation());
 	}
+
+
+
+
+
+
+	//LETS DO THIS SCAPESHIZZZ
+
+	@Subscribe
+	public void onPreMapLoad(PreMapLoad event)
+	{
+		blog(event.toString());
+		blog("MAP: Map changed, don't ask which one :-)");
+	}
+
+	@Subscribe
+	public void onCanvasSizeChanged(CanvasSizeChanged event)
+	{
+		blog("CANVAS: yo someone said the canvas shifted vibes idk man");
+	}
+
+	@Subscribe
+	public void onFocusChanged(FocusChanged event)
+	{
+		String focus = "";
+		if (event.isFocused())
+		{
+			focus = "FOCUS: Welcom bacc :)";
+		} else if (!event.isFocused())
+		{
+			focus = "FOCUS: hey wehre u goin?";
+		}
+		blog(focus);
+	}
+
+	@Subscribe
+	public void onResizeableChanged(ResizeableChanged event)
+	{
+		String resize = "";
+		if (event.isResized())
+		{
+			resize = "SIZE: BIG MODE ACTIVATED!";
+		} else if (!event.isResized())
+		{
+			resize = "SIZE: tinysmallmodeactivated";
+		}
+		blog(resize);
+	}
+
+	@Subscribe
+	public void onWorldChanged(WorldChanged event)
+	{
+		blog("WORLD: Hopping and bouncing to World #" + client.getWorld());
+		//TODO do the umm type here toooo
+	}
+
+	@Subscribe
+	public void onWorldListLoad(WorldListLoad event)
+	{
+//		blog("WORLD: Hopping and bouncing to World #" + client.getWorld());
+		//TODO maybe
+	}
+
+//	@Subscribe
+//	public void onItemSpawned(ItemSpawned event)
+//	{
+//		blog("TITEM: ADD" + resolveTileItem(event.getItem()) + " @ " + resolveTile(event.getTile()));
+//		//todo check for scene load too
+//	}
+//
+//	@Subscribe
+//	public void onItemQuantityChanged(ItemQuantityChanged event)
+//	{
+//		blog("TITEM: CHANGE" + resolveTileItem(event.getItem()) + " @ " + resolveTile(event.getTile()) + " " + event.getOldQuantity() + ">" + event.getNewQuantity());
+//		//todo check for scene load too not omn this one though prolly idk
+//	}
+//
+//	@Subscribe
+//	public void onItemDespawned(ItemDespawned event)
+//	{
+//		blog("TITEM: DEL" + resolveTileItem(event.getItem()) + " @ " + resolveTile(event.getTile()));
+//		//todo check for scene load too not hert either silly gooseer
+//	}
+
+	@Subscribe
+	public void onMenuOptionClicked(MenuOptionClicked event)
+	{
+		blog("ACTION: " + event.getMenuEntry() + /*"-" */ " ||| " + event.getMenuTarget() + " ||| " + client.getMouseCanvasPosition());
+		//TODO EXPANDOPTION (big)
+	}
+
+	@Subscribe
+	public void onStatChanged(StatChanged e)
+	{
+		blog("RAW-SKILL: " + e.toString());
+		blog("SKILL : " + "Your lvl " + e.getLevel() + " -" + e.getSkill().name() + "- has leveled up by -" + e.getXp() + "- glorius points.");
+	}
+
+	@Subscribe
+	public void onOverheadTextChanged(OverheadTextChanged e)
+	{
+		blog("RAW-HEAD: " + e.toString());
+		blog("HEAD: " + e.getActor().getName() + "SCREAMS" + e.getOverheadText());
+	}
+
+
 
 
 	@Provides
@@ -617,7 +726,7 @@ public class ExamplePlugin extends Plugin
 
 	public void congragtulateonspecialnumber(){}
 
-	public void checklogsizeandwarnplayeriftoofat(){}a
+	public void checklogsizeandwarnplayeriftoofat(){}
 
 
 //		Path directory = Paths.get("megalog");
@@ -627,7 +736,23 @@ public class ExamplePlugin extends Plugin
 //		Path logFile = directory.resolve("megalog.txt");
 
 
+public String resolveTileItem(TileItem titem)
+{
+	String out = "";
+	out = "<|" + titem.getId() + "|" + titem.getQuantity() + "|>";
+	return out;
+	//TODO get owener and mayb otherts sutff and matbe id to name mayb e
+}
 
+public String resolveTile(Tile tile)
+{
+	String out = "";
+	//todo thi s shjizzz complimacated
+	//todo thi s shjizzz complimacated
+	WorldPoint point = tile.getWorldLocation();
+	out = "<" + point.getX() + "." + point.getY() + "." + point.getPlane() + ">";
+	return out;
+}
 
 
 
