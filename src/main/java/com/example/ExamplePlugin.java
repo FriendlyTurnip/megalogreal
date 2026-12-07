@@ -617,7 +617,7 @@ public class ExamplePlugin extends Plugin
 
 	public void congragtulateonspecialnumber(){}
 
-	public void checklogsizeandwarnplayeriftoofat(){}
+	public void checklogsizeandwarnplayeriftoofat(){}a
 
 
 //		Path directory = Paths.get("megalog");
