@@ -7,6 +7,7 @@
 
 //		ActorDeath
 //An event fired when an actor dies.
+//todo pd
 
 //		AmbientSoundChanged
 //Fired when the current ambient sound changes.
@@ -16,6 +17,7 @@
 
 //AnimationChanged
 //An event where the Actor has changed animations.
+//todo do
 
 //AreaSoundEffectPlayed
 //nodes
@@ -300,6 +302,7 @@ import java.nio.file.Paths;
 
 //import java.awt.List;
 import java.nio.file.StandardOpenOption;
+import java.nio.file.attribute.AttributeView;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -491,31 +494,31 @@ public class ExamplePlugin extends Plugin
 ////		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
 //	}
 
-	@Subscribe
-	public void onAnimationChanged (AnimationChanged event)
-	{
-//		return;
-////		blog("RAW-" + event.toString());
-////		Actor a = event.getActor();
-////		Actor a;
-//		WorldPoint w = a.getWorldLocation();
-////		blog("RAW-" + a.getAnimation());
-////		blog("RAW-" + a.getName());
-////		blog("RAW-" + w.getX() + "," + w.getY());
-////		Actor actor = event.getActor();
-//		Actor actor = a;
-//		int id = -1;
-//
-//		if (actor instanceof NPC)
-//		{
-//			id = ((NPC) actor).getId();
-//		}
-//		else if (actor instanceof Player)
-//		{
-//			id = ((Player) actor).getId();
-//		}
-//		blog("RAW-" + id + "-" + w.getX() + "," + w.getY() + "-" + a.getName() + "-" + a.getAnimation());
-	}
+//	@Subscribe
+//	public void onAnimationChanged (AnimationChanged event)
+//	{
+////		return;
+//////		blog("RAW-" + event.toString());
+//////		Actor a = event.getActor();
+//////		Actor a;
+////		WorldPoint w = a.getWorldLocation();
+//////		blog("RAW-" + a.getAnimation());
+//////		blog("RAW-" + a.getName());
+//////		blog("RAW-" + w.getX() + "," + w.getY());
+//////		Actor actor = event.getActor();
+////		Actor actor = a;
+////		int id = -1;
+////
+////		if (actor instanceof NPC)
+////		{
+////			id = ((NPC) actor).getId();
+////		}
+////		else if (actor instanceof Player)
+////		{
+////			id = ((Player) actor).getId();
+////		}
+////		blog("RAW-" + id + "-" + w.getX() + "," + w.getY() + "-" + a.getName() + "-" + a.getAnimation());
+//	}
 
 
 
@@ -551,6 +554,7 @@ public class ExamplePlugin extends Plugin
 			focus = "FOCUS: hey wehre u goin?";
 		}
 		blog(focus);
+		//TODO BROKKMEN PLS FIX
 	}
 
 	@Subscribe
@@ -766,10 +770,29 @@ public class ExamplePlugin extends Plugin
 //		return;
 		if (!config.logHitsplatApplied()) return;
 		Hitsplat hs = e.getHitsplat();
-		blog("RAW-HIT: " + e.toString());
-		blog("COOK-SPLAT: ");
+		blog("RAW-HIT: " + e.toString()  + " > "  + resolveActor(e.getActor()));
+		Actor  a = e.getActor();
+		blog("COOK-SPLAT: "  + e.getActor().getName() + " (lvl "  + a.getCombatLevel() + ") was hit for " + hs.getAmount() + "|" + hs.getHitsplatType());
+		//TODO MEGATODO  WARNING NIGHTMARE EVENT PLEASE WEAR COGNITOPROTECTIVES
 
 	}
+
+	@Subscribe
+	public void onAnimationChanged(AnimationChanged e)
+	{
+		if (!config.animat()) return;
+		blog("RAW-ANIM: " + resolveActor(e.getActor()));
+		blog("ANIM: "  + e.getActor().getName() + " is "  + e.getActor().getAnimation()  + "-ing.");
+
+	}
+
+
+
+
+
+
+
+
 
 
 
@@ -1210,6 +1233,44 @@ public String resolvePlayer(Player p)
 }
 
 
+public String resolveActor(Actor a)
+{
+// return "";
+ String loc = "";
+ loc = "<" + a.getWorldLocation().getX() + "." + a.getWorldLocation().getY() + "." + a.getWorldLocation().getPlane() + ">";
+ String iden = "[" + a.getName() + "|" + "lvl"  +a.getCombatLevel() + "|"  + a.getHealthRatio() + "/" +a.getHealthScale() + "]";
+ String idenB = "";
+// String dead = "" + a.isDead();
+	String dead = "";
+ if (a.isDead())
+ {
+//	 dead = ""SKULLEMOJI
+	 dead = "Dead ";
+ }
+ else
+ {
+	 dead  = "";
+ }
+
+
+String npc = "";
+ if (a  instanceof NPC)
+ {
+	 NPC n = (NPC) a;
+	npc = "N{" + n.getIndex() + "|"  + n.getId() + "}N";
+ }
+
+	String plr = "";
+	if (a  instanceof Player)
+	{
+		Player p = (Player) a;
+		plr = "P{" + p.getName() + "|" + p.getId() +  "}P";
+	}
+
+
+// return "";
+return dead + iden + " @ " + loc + "   " + npc +  plr;
+}
 
 
 }

@@ -92,4 +92,14 @@ public interface ExampleConfig extends Config
 	{
 		return false;
 	}
+
+	@ConfigItem(
+			keyName = "animat",
+			name = "animat",
+			description = "output?"
+	)
+	default boolean animat()
+	{
+		return false;
+	}
 }
