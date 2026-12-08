@@ -274,6 +274,7 @@ import net.runelite.api.*;
 import net.runelite.api.coords.WorldArea;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.*;
+import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.RuneLite;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
@@ -351,7 +352,7 @@ public class ExamplePlugin extends Plugin
 //	}
 
 
-
+InventoryTracker itracker;
 
 
 	@Override
@@ -367,8 +368,8 @@ public class ExamplePlugin extends Plugin
 
 		blog("blog here welcome to blog blog o/");
 
-//	InventoryTracker tracker = new InventoryTracker(client);
-		com.example.InventoryTracker tracker;
+	itracker = new InventoryTracker(client);
+//		com.example.InventoryTracker tracker;
 
 //		previnv = new ItemContainer() {
 //		}
@@ -409,60 +410,60 @@ public class ExamplePlugin extends Plugin
 		blog(messagein);
 	}
 
-	@Subscribe
-	public void
-	onItemContainerChanged(ItemContainerChanged event)
-	{
-//		return;
-//		String yap = "ITEM: " + event.toString();
-//		blog(yap);
-//		ItemContainer container = event.getItemContainer();
-////		int id = 93;
-//		int id = event.getContainerId();
-//		String name = "";
-//		for (InventoryID inventory : InventoryID.values())
-//		{
-//			if (inventory.getId() == id)
-//			{
-//				name = inventory.name();
-////				blog(name);
-//				break;
-//			}
-//		}
-//		String bap = "ITEM: " + name;
-//		blog(bap);
-//
-//		if(id == InventoryID.INVENTORY.getId())
-//		{
-//			blog("invtest");
+//	@Subscribe
+//	public void
+//	onItemContainerChanged(ItemContainerChanged event)
+//	{
+////		return;
+////		String yap = "ITEM: " + event.toString();
+////		blog(yap);
+////		ItemContainer container = event.getItemContainer();
+//////		int id = 93;
+////		int id = event.getContainerId();
+////		String name = "";
+////		for (InventoryID inventory : InventoryID.values())
+////		{
+////			if (inventory.getId() == id)
+////			{
+////				name = inventory.name();
+//////				blog(name);
+////				break;
+////			}
+////		}
+////		String bap = "ITEM: " + name;
+////		blog(bap);
+////
+////		if(id == InventoryID.INVENTORY.getId())
+////		{
+////			blog("invtest");
+//////			previnv = currinv;
+//////			currinv = container.getItems();
+////			currinv = container;
+////
+////			previousInventory = previnv;
+////			currentInventory = currinv;
+////			deltaGPT();
 ////			previnv = currinv;
-////			currinv = container.getItems();
-//			currinv = container;
-//
-//			previousInventory = previnv;
-//			currentInventory = currinv;
-//			deltaGPT();
-//			previnv = currinv;
-//		}
-//
-//		if(id == InventoryID.BANK.getId())
-//		{
+////		}
+////
+////		if(id == InventoryID.BANK.getId())
+////		{
+//////			prevbank = currbank;
+////			currbank = container;
+////
+////			previousInventory = prevbank;
+////			currentInventory = currbank;
+////			deltaGPT();
 ////			prevbank = currbank;
-//			currbank = container;
+////
+////		}
+////
+////		InventoryID inv = InventoryID.values()[event.getContainerId()];
+////		String name = InventoryID.name();
+////		String name = InventoryID.
 //
-//			previousInventory = prevbank;
-//			currentInventory = currbank;
-//			deltaGPT();
-//			prevbank = currbank;
-//
-//		}
-//
-//		InventoryID inv = InventoryID.values()[event.getContainerId()];
-//		String name = InventoryID.name();
-//		String name = InventoryID.
-
-//		String bap = event.
-	}
+////		String bap = event.
+//	}
 
 
 //	@Subscribe
@@ -906,7 +907,34 @@ public class ExamplePlugin extends Plugin
 				blog("RAW-VOLM: " + "[M." + client.getMusicVolume() + "|S."  + client.getPreferences().getSoundEffectVolume() + "|A." + client.getPreferences().getAreaSoundEffectVolume() + "]");
 			}
 
+	@Subscribe
+		public void onItemContainerChanged(ItemContainerChanged e)
+		{
+			//INV
+            if (e.getContainerId() == InventoryID.INV)
+			// big g wrong again hahahhahhaha i win :<--)
+			{
+//                logArea.replaceRange("", 0, 9999);
+				//lol i figured this wopuld bug haha silly :3
+				logArea.setText("");
+				// was there the whole time dubble sillysilly :3 #doublekipmoment
 
+                if (!config.ITEMWATCHDANGERCOGITEMHAZARD()) return;
+                Item[] items = e.getItemContainer().getItems();
+                VerboseItem[] verboseItems = itracker.scanPinv(items);
+                String topanel = "";
+                for (int i = 0; i < 27; i++)
+                {
+                    VerboseItem v = verboseItems[i];
+                    topanel += v.name + v.id + v.quant + v.slot + "\n";
+//                    topanel += v.name + v.id + v.quant + v.slot;
+                    //todo v.tostring
+                }
+
+                logArea.append(topanel);
+                // dont forgor to checcc for player goose lol
+            }
+        }
 
 
 

@@ -234,4 +234,14 @@ public interface ExampleConfig extends Config
 									{
 										return false;
 									}
+
+									@ConfigItem(
+												keyName = "ITEMWATCHDANGERCOGITEMHAZARD",
+												name = "ITEMWATCHDANGERCOGITEMHAZARD",
+												description = "output?"
+										)
+										default boolean ITEMWATCHDANGERCOGITEMHAZARD()
+										{
+											return false;
+										}
 }

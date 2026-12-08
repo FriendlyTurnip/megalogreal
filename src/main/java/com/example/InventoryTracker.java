@@ -62,8 +62,13 @@ public class InventoryTracker
 
             vitem.id = item.getId();
             vitem.quant = item.getQuantity();
-            vitem.name = ExamplePlugin.client.getItemDefinition(item.getId());
-
+            vitem.name = client.getItemDefinition(item.getId()).getName();
+            vitem.slot = i;
+            vitem.examine = "idk";
+            vitem.comment = "Fresh from the item fields.";
+            vitem.noted = client.getItemDefinition(item.getId()).getNote() != -1;
+            // todo how work? ^
+            out[i] = vitem;
         }
 
         return out;
