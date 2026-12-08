@@ -1,3 +1,35 @@
+/*String group = "megalog";
+
+		for (String key : configManager.getConfigurationKeys(group + "."))
+		{
+		String keyName = key.substring(group.length() + 1);
+		String value = configManager.getConfiguration(group, keyName);
+
+		if ("false".equals(value))
+		{
+		blog("AAAAAAAA: " + keyName + " IS DISABLED");
+		}
+		}*/
+//todo ^
+//todo and uhh is therte i down arrow idc nmdnf
+
+/*SwingUtilities.invokeLater(() ->
+		JOptionPane.showMessageDialog(
+		null,
+		"AAAAAAAA SOME CONFIG OPTIONS ARE DISABLED",
+		"MEGALOG WARNING",
+		JOptionPane.WARNING_MESSAGE
+		)
+		);*/
+
+
+
+
+
+
+
+
+
 package com.example;
 
 import net.runelite.client.config.Config;
@@ -102,4 +134,104 @@ public interface ExampleConfig extends Config
 	{
 		return false;
 	}
+
+	@ConfigItem(
+			keyName = "interac_debbicard",
+			name = "interac_debbicard",
+			description = "output?"
+	)
+	default boolean interac_debbicard()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+			keyName = "newitempile",
+			name = "newitempile",
+			description = "output?"
+	)
+	default boolean newitempile()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+			keyName = "sameitempile",
+			name = "sameitempile",
+			description = "output?"
+	)
+	default boolean sameitempile()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+			keyName = "lostitempileSadFace",
+			name = "lostitempileSadFace",
+			description = "output?"
+	)
+	default boolean lostitempile()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+				keyName = "guySPawnSadFace",
+				name = "guySPawnSadFace",
+				description = "output?"
+		)
+		default boolean guySPawn()
+		{
+			return false;
+		}
+
+		@ConfigItem(
+					keyName = "guyGoByeSadFace",
+					name = "guyGoByeSadFace",
+					description = "output?"
+			)
+			default boolean guyGoBye()
+			{
+				return false;
+			}
+
+				@ConfigItem(
+							keyName = "friendArriveSadFace",
+							name = "friendArriveSadFace",
+							description = "output?"
+					)
+					default boolean friendArrive()
+					{
+						return false;
+					}
+
+						@ConfigItem(
+									keyName = "friendSayGoodbyeSadFace",
+									name = "friendSayGoodbyeSadFace",
+									description = "output?"
+							)
+							default boolean friendSayGoodbye()
+							{
+								return false;
+							}
+							
+							@ConfigItem(
+										keyName = "marbit_the_varbit",
+										name = "marbit_the_varbit",
+										description = "output?"
+								)
+								default boolean marbit_the_varbit()
+								{
+									return false;
+								}
+								
+								@ConfigItem(
+											keyName = "volm",
+											name = "volm",
+											description = "output?"
+									)
+									default boolean volm()
+									{
+										return false;
+									}
 }

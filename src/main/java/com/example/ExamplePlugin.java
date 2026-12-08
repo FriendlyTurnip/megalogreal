@@ -271,6 +271,7 @@ import javax.swing.*;
 
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
+import net.runelite.api.coords.WorldArea;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.*;
 import net.runelite.client.RuneLite;
@@ -303,10 +304,8 @@ import java.nio.file.Paths;
 //import java.awt.List;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.AttributeView;
-import java.util.Collections;
-import java.util.HashSet;
+import java.util.*;
 import java.util.List;
-import java.util.Set;
 
 @Slf4j
 @PluginDescriptor(
@@ -315,7 +314,9 @@ import java.util.Set;
 public class ExamplePlugin extends Plugin
 {
 	@Inject
-	private Client client;
+	public Client client;
+
+//	InventoryTracker tracker = new InventoryTracker(client);
 
 	@Inject
 	private ExampleConfig config;
@@ -365,6 +366,9 @@ public class ExamplePlugin extends Plugin
 		setuplogtab();
 
 		blog("blog here welcome to blog blog o/");
+
+//	InventoryTracker tracker = new InventoryTracker(client);
+		com.example.InventoryTracker tracker;
 
 //		previnv = new ItemContainer() {
 //		}
@@ -538,7 +542,8 @@ public class ExamplePlugin extends Plugin
 	public void onCanvasSizeChanged(CanvasSizeChanged event)
 	{
 		if (!config.canvas()) return;
-		blog("CANVAS: yo someone said the canvas shifted vibes idk man");
+		blog("CANVAS: yo someone said the canvas shifted vibes idk man" +  " <> " + client.getCanvasWidth()  +  "." + client.getCanvasHeight());
+		//todo add cooldown if ya  want idk yer vibe call man
 	}
 
 	@Subscribe
@@ -785,6 +790,121 @@ public class ExamplePlugin extends Plugin
 		blog("ANIM: "  + e.getActor().getName() + " is "  + e.getActor().getAnimation()  + "-ing.");
 
 	}
+
+	@Subscribe
+	public void onFakeXpDrop(FakeXpDrop e)
+	{
+		blog("FAKE: "+e.toString());
+	}
+
+	@Subscribe
+	public void onInteractingChanged(InteractingChanged e)
+	{
+		if (!config.interac_debbicard()) return;
+//		blog("INTR: "+ e.toString());
+		blog("RAW-INTR: " + resolveActor(e.getSource()) + " > " + resolveActor(e.getTarget()));
+		blog("INTR: " + e.getSource().getName() + " > " + e.getTarget().getName());
+	}
+
+	@Subscribe
+	public void onItemSpawned(ItemSpawned e)
+	{
+		if (!config.newitempile()) return;
+		String actors = "";
+		Actor[] actorss = getActorsOnTileGPT(e.getTile());
+		for (int i = 0; i < actorss.length ; i++)
+		{
+		 actors += resolveActor(actorss[i]) + " & ";
+		}
+
+
+		blog("RAW-PILE: -ADD- " + resolveTileItem(e.getItem()) + " @ " + resolveTile(e.getTile()) + " ^ " + actors);
+		blog("PILE: " + "New " + resolveTileItem(e.getItem()) + " just dropped @ " + resolveTile(e.getTile()) + " under " + actorss.length + " sets of feets, go get it!");
+	}
+
+	@Subscribe
+	public void onItemDespawned(ItemDespawned e)
+	{
+		if (!config.lostitempile()) return;
+		String actors = "";
+		Actor[] actorss = getActorsOnTileGPT(e.getTile());
+		for (int i = 0; i < actorss.length ; i++)
+		{
+			actors += resolveActor(actorss[i]) + " & ";
+//			actors.append(resolveActor(actorss[i])).append(" & ");
+// i don get it jrobo
+			//i mean maybe i do but thats worse u idjito
+		}
+
+
+		blog("RAW-PILE: -LOSS- " + resolveTileItem(e.getItem()) + " @ " + resolveTile(e.getTile()) + " ^ " + actors);
+		blog("PILE: " + "Old " + resolveTileItem(e.getItem()) + " just dropped into the abyss beneath @ " + resolveTile(e.getTile()) + " under " + actorss.length + " sets of feets, so sad :(");
+	}
+
+	@Subscribe
+	public void onItemQuantityChanged(ItemQuantityChanged e)
+	{
+		if (!config.sameitempile()) return;
+		String actors = "";
+		Actor[] actorss = getActorsOnTileGPT(e.getTile());
+		for (int i = 0; i < actorss.length ; i++)
+		{
+			actors += resolveActor(actorss[i]) + " & ";
+		}
+
+
+		blog("RAW-PILE: -AMT- " + resolveTileItem(e.getItem()) + " @ " + resolveTile(e.getTile()) + " ^ " + actors);
+		blog("PILE: " + "New quantity of " + resolveTileItem(e.getItem()) + " just dropped @ " + resolveTile(e.getTile()) + " under " + actorss.length + " sets of feets, charming.");
+	}
+
+	@Subscribe
+		public void onNpcSpawned(NpcSpawned e)
+		{
+			if (!config.guySPawn()) return;
+		 	blog("RAW-SPAWN: " + e.toString() + "   " + resolveActor(e.getActor()));
+		 	blog("SPAWN: " + e.getActor().getName() + " is here, say hello.");
+		}
+
+		@Subscribe
+			public void onNpcDespawned(NpcDespawned e)
+			{
+				if (!config.guyGoBye()) return;
+				blog("RAW-GONE: " + e.toString() + "   " + resolveActor(e.getActor()));
+				blog("GONE: " + e.getActor().getName() + " has left, wave goodbye o/.");
+			}
+			
+			@Subscribe
+				public void onPlayerSpawned(PlayerSpawned e)
+				{
+				 	if (!config.friendArrive()) return;
+					blog("RAW-PRAWN: " + e.toString() + "   " + resolveActor(e.getActor()));
+					blog("PRAWN: " + "Your friend " + e.getActor().getName() + " has arrived, smile and wave :).");
+				}
+
+	@Subscribe
+	public void onPlayerDespawned(PlayerDespawned e)
+	{
+		if (!config.friendSayGoodbye()) return;
+		blog("RAW-BYE: " + e.toString() + "   " + resolveActor(e.getActor()));
+		blog("BYE: " + "Your friend " + e.getActor().getName() + " has left, wave goodbye vigorously o/.");
+	}
+
+	@Subscribe
+		public void onVarbitChanged(VarbitChanged e)
+		{
+			if (!config.marbit_the_varbit()) return;
+//			blog("VARB: " + e.toString());
+			blog("RAW-VARB: $" + e.getIndex() + "|" + e.getLongValue() + "|" + e.getValue() + "|" + e.getVarbitId() + "|" + e.getVarpId() + "$");
+		}
+
+		@Subscribe
+			public void onVolumeChanged(VolumeChanged e)
+			{
+			    if (!config.volm()) return;
+//				blog("VOLM: " + e.toString());
+//				blog("VOLM: " + "[O" + client.getMusicVolume() + "O"  + client.getPreferences().getSoundEffectVolume() + "O" + client.getPreferences().getAreaSoundEffectVolume() + "]");
+				blog("RAW-VOLM: " + "[M." + client.getMusicVolume() + "|S."  + client.getPreferences().getSoundEffectVolume() + "|A." + client.getPreferences().getAreaSoundEffectVolume() + "]");
+			}
 
 
 
@@ -1209,13 +1329,13 @@ public class ExamplePlugin extends Plugin
 //		Path logFile = directory.resolve("megalog.txt");
 
 
-public String resolveTileItem(TileItem titem)
-{
-	String out = "";
-	out = "<|" + titem.getId() + "|" + titem.getQuantity() + "|>";
-	return out;
-	//TODO get owener and mayb otherts sutff and matbe id to name mayb e
-}
+//public String resolveTileItem(TileItem titem)
+//{
+//	String out = "";
+//	out = "<|" + titem.getId() + "|" + titem.getQuantity() + "|>";
+//	return out;
+//	//TODO get owener and mayb otherts sutff and matbe id to name mayb e
+//}
 
 public String resolveTile(Tile tile)
 {
@@ -1271,6 +1391,57 @@ String npc = "";
 // return "";
 return dead + iden + " @ " + loc + "   " + npc +  plr;
 }
+
+public String resolveItem(Item i)
+{
+	String item = i.toString();
+	return item;
+}
+
+	public String resolveTileItem(TileItem titem)
+	{
+		int t = titem.getId();
+		int q = titem.getQuantity();
+		int o = titem.getOwnership();
+		String n = client.getItemDefinition(t).getName();
+
+//		return "Δ" + n + ":" + t + "x" + q + "(" + o +")Δ";
+		return "Δ" + n + ":x:" + q +  "-" + t + "-" + "(" + o +")Δ";
+	}
+
+
+
+
+//	private Actor[] getActorsOnTile(Tile tile)
+	public Actor[] getActorsOnTileGPT(Tile tile)
+	{
+		List<Actor> actors = new ArrayList<>();
+
+		WorldPoint location = tile.getWorldLocation();
+		WorldArea tileArea = new WorldArea(location, 1, 1);
+
+		WorldView worldView = client.findWorldViewFromWorldPoint(location);
+
+		for (Player player : worldView.players())
+		{
+			if (player.getWorldArea().intersectsWith(tileArea))
+			{
+				actors.add(player);
+			}
+		}
+
+		for (NPC npc : worldView.npcs())
+		{
+			if (npc.getWorldArea().intersectsWith(tileArea))
+			{
+				actors.add(npc);
+			}
+		}
+
+		return actors.toArray(new Actor[0]);
+	}
+
+	public String resolveForItemStander(){return "";}
 
 
 }
