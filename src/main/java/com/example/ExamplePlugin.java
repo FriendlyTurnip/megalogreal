@@ -1,3 +1,266 @@
+//TDOD TODO CHECKLISTMANLIST o7
+//Class Summary
+//Class	Description
+
+//AccountHashChanged
+// nodes
+
+//		ActorDeath
+//An event fired when an actor dies.
+
+//		AmbientSoundChanged
+//Fired when the current ambient sound changes.
+
+//		AmbientSoundEffectCreated
+//An event fired when an ambient sound effect is created.
+
+//AnimationChanged
+//An event where the Actor has changed animations.
+
+//AreaSoundEffectPlayed
+//nodes
+
+//		BeforeMenuRender
+//nodes
+
+//BeforeRender
+//Posted at the start of every frame
+
+//		CanvasSizeChanged
+//An event posted when the canvas size might have changed.
+
+//ChatMessage
+//An event where a new chat message is received.
+
+//ClanChannelChanged
+//An event fired when the local player joins or leaves a clan channel.
+
+//		ClanMemberJoined
+//An event when a clan member joins a clan channel.
+
+//ClanMemberLeft
+//An event when a clan member leaves a channel.
+
+//		ClientTick
+//Posted every client tick (20ms).
+
+//CommandExecuted
+//An event where a command has been used in the chat.
+
+//		DecorativeObjectDespawned
+//An event where the DecorativeObject attached to a Tile is removed.
+
+//		DecorativeObjectSpawned
+//An event where a DecorativeObject is attached to a Tile.
+
+//FakeXpDrop
+//desnull
+
+//		FocusChanged
+//An event where the focus state of the client changes.
+
+//FriendsChatMemberJoined
+//desnull
+
+//		FriendsChatMemberLeft
+//desnull
+
+//FriendsChatSync
+//An event fired when a full friends chat sync happens.
+
+//GameObjectDespawned
+//An event where a GameObject on a Tile is removed.
+
+//GameObjectSpawned
+//An event where a GameObject is added to a Tile.
+
+//GameStateChanged
+//An event where the clients game state has changed.
+
+//		GameTick
+//An event called once every game tick, after all packets have processed.
+
+//		GrandExchangeOfferChanged
+//An event where a GrandExchangeOffer has been updated with new information.
+
+//		GrandExchangeSearched
+//An event where the Grand Exchange has been searched.
+
+//		GraphicChanged
+//An event where the graphic of an Actor has changed.
+
+//GraphicsObjectCreated
+//An event where a new GraphicsObject has been created.
+
+//GroundObjectDespawned
+//An event where a GroundObject on a Tile has been removed.
+
+//		GroundObjectSpawned
+//An event where a GroundObject is added to a Tile.
+
+//HitsplatApplied
+//An event called when a Hitsplat is processed on an Actor.
+
+//		InteractingChanged
+//An event called when the actor an actor is interacting with changes
+
+//ItemContainerChanged
+//An event called whenever the stack size of an Item in an ItemContainer is modified.
+
+//		ItemDespawned
+//Called when an item pile despawns from the ground.
+
+//		ItemQuantityChanged
+//Called when the quantity of an item pile changes.
+
+//		ItemSpawned
+//Called when an item pile spawns on the ground.
+
+//		MenuEntryAdded
+//An event when a new entry is added to a right-click menu.
+
+//MenuOpened
+//An event where a menu has been opened.
+
+//MenuOptionClicked
+//An event where a menu option has been clicked.
+
+//		MenuShouldLeftClick
+//Event called when the client is checking if the menu should be opened on left click.
+
+//NameableNameChanged
+//An event where a Nameable has had their name changed.
+
+//NpcChanged
+//Fires after the composition of an NPC changes.
+
+//NpcDespawned
+//An event where an NPC has despawned.
+
+//		NpcSpawned
+//An event where an NPC has spawned.
+
+//		OverheadTextChanged
+//Event fired when an actors overhead text is changed.
+
+//		PlayerChanged
+//desnull
+
+//		PlayerDespawned
+//An event where a Player has despawned.
+
+//		PlayerMenuOptionsChanged
+//desnull
+
+//		PlayerSpawned
+//An event where a Player has spawned.
+
+//		PostAnimation
+//An event posted when an Animation is loaded
+
+//PostClientTick
+//Posted at the end of each client tick (20ms)
+
+//PostHealthBarConfig
+///desnull
+
+//		PostItemComposition
+//An event called after a new ItemComposition is created and its data is initialized.
+
+//PostMenuSort
+//Posted after the menu is sorted, but before clicks are processed.
+
+//PostObjectComposition
+//An event called after a new ObjectComposition is created and its data is initialized.
+
+//PostStructComposition
+//An event called after a new StructComposition is created and its data is initialized.
+
+//PreMapLoad
+//This event is run from the maploader thread prior to the map load completing.
+
+//ProjectileMoved
+//An event called whenever a Projectile has moved towards a point.
+
+//		RemovedFriend
+//An event trigger when a player is removed from the friend or ignore list.
+
+//ResizeableChanged
+//An event where the game has changed from fixed to resizable mode or vice versa.
+
+//		ScriptCallbackEvent
+//A callback from a runelite_callback opcode in a cs2
+
+//		ScriptPostFired
+//An event that is fired after the designated script is ran
+
+//		ScriptPreFired
+//An event that is fired before the designated script is ran
+
+//		SoundEffectPlayed
+//desnull
+
+//StatChanged
+//An event where the experience, level, or boosted level of a Skill has been modified.
+
+//		UsernameChanged
+//An event where the username the client will log in with has changed.
+
+//		VarbitChanged
+//An event when a varbit or varplayer has changed.
+
+//		VarClientIntChanged
+//desnull
+
+//		VarClientStrChanged
+//desnull
+
+//VolumeChanged
+//desnull
+
+//		WallObjectDespawned
+//An event where a WallObject on a Tile has been removed.
+
+//		WallObjectSpawned
+//An event where a WallObject is added to a Tile.
+
+//WidgetClosed
+//Posted when an interface is about to be closed
+
+//		WidgetDrag
+//		Called each game cycle when a widget is being dragged.
+
+//WidgetLoaded
+//An event where a Widget has been loaded.
+
+//WorldChanged
+//Posted when the game world the client wants to connect to has changed.
+
+//		WorldEntityDespawned
+//Called when a world entity despawns
+
+//WorldEntitySpawned
+//Called when a world entity spawns This is called when the world entity spawns, but before the WorldView has been loaded.
+
+//WorldListLoad
+//Event when the world list is loaded for the world switcher
+
+//		WorldViewLoaded
+//Called when a worldview has been loaded
+
+//		WorldViewUnloaded
+//Called when a worldview has been unloaded
+
+
+
+
+
+
+
+
+
+//TODO ADD SPECIALE NOISES YEES :)
+
 package com.example;
 
 import com.google.inject.Provides;
@@ -9,6 +272,9 @@ import net.runelite.api.*;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.*;
 import net.runelite.client.RuneLite;
+import net.runelite.client.config.Config;
+import net.runelite.client.config.ConfigGroup;
+import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ClientShutdown;
@@ -56,6 +322,34 @@ public class ExamplePlugin extends Plugin
 	@Inject
 	private TooltipManager tooltipManager;
 
+//	@ConfigItem(
+//			keyName = "logHitsplatApplied",
+//			name = "Log hitsplats",
+//			description = "Enable hitsplat debug output"
+//	)
+//	default boolean logHitsplatApplied()
+//	{
+//		return false;
+//	}
+
+//	@ConfigGroup("megalog")
+//	public interface MegalogConfig extends Config
+//	{
+//		@ConfigItem(
+//				keyName = "logHitsplatApplied",
+//				name = "Log hitsplats",
+//				description = "Enable hitsplat debug output"
+//		)
+//		default boolean logHitsplatApplied()
+//		{
+//			return false;
+//		}
+//	}
+
+
+
+
+
 	@Override
 	protected void startUp() throws Exception
 	{
@@ -95,7 +389,7 @@ public class ExamplePlugin extends Plugin
 	{
 		if (gameStateChanged.getGameState() == GameState.LOGGED_IN)
 		{
-			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "Eggxample says " + config.greeting(), null);
+//			client.addChatMessage(ChatMessageType.GAMEMESSAGE, "", "Eggxample says " + config.greeting(), null);
 
 			blog("GAMESTATE: LOGIN ed on wolrd " +client.getWorld() );
 		}
@@ -164,38 +458,38 @@ public class ExamplePlugin extends Plugin
 	}
 
 
-	@Subscribe
-	public void onHitsplatApplied(HitsplatApplied event)
-	{
-//return;
-//		blog(event.toString());
-//		blog(event.getActor().toString() + event.getHitsplat().toString());
-
-//		String out;
-//		Actor actor = event.getActor();
-//		Hitsplat hitsplat = event.getHitsplat();
-//		out = "NAME:" + actor.getName() + " CL:" + actor.getCombatLevel() + " AMT:" + hitsplat.getAmount();
-//		blog(out);
+//	@Subscribe
+//	public void onHitsplatApplied(HitsplatApplied event)
+//	{
+////return;
+////		blog(event.toString());
+////		blog(event.getActor().toString() + event.getHitsplat().toString());
 //
-//		Hitsplat splat = event.getHitsplat();
-//		Actor actor = event.getActor();
-//		String out;
-//		String source = "";
-//		String dead = "";
-//
-//		if (!splat.isMine()){return;}
-//		if (splat.isMine()){source = "You";}
-//		if (splat.isOthers()){source = source + "Someone";}
-//		if (actor.getHealthRatio() == 0){dead += " Oh dear, you killed it...";}
-//		if (actor.getHealthRatio() == -1){dead += " Oh dear, you broke it...";}
-//
-//		out = "You hit " + actor.getName() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
-//		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
-//		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + dead;
-//		//oh i forgot to add the logger no wunder it wasnt working oops :/
-//		blog(out);
-//		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
-	}
+////		String out;
+////		Actor actor = event.getActor();
+////		Hitsplat hitsplat = event.getHitsplat();
+////		out = "NAME:" + actor.getName() + " CL:" + actor.getCombatLevel() + " AMT:" + hitsplat.getAmount();
+////		blog(out);
+////
+////		Hitsplat splat = event.getHitsplat();
+////		Actor actor = event.getActor();
+////		String out;
+////		String source = "";
+////		String dead = "";
+////
+////		if (!splat.isMine()){return;}
+////		if (splat.isMine()){source = "You";}
+////		if (splat.isOthers()){source = source + "Someone";}
+////		if (actor.getHealthRatio() == 0){dead += " Oh dear, you killed it...";}
+////		if (actor.getHealthRatio() == -1){dead += " Oh dear, you broke it...";}
+////
+////		out = "You hit " + actor.getName() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+////		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + actor.isDead();
+////		out = source + " hit " + actor.getName() + " lvl" +actor.getCombatLevel() + " for " + splat.getAmount() + " damage. SPLAT!" + dead;
+////		//oh i forgot to add the logger no wunder it wasnt working oops :/
+////		blog(out);
+////		blog("HP%: " + actor.getHealthRatio() + " | MAX%: " + actor.getHealthScale());
+//	}
 
 	@Subscribe
 	public void onAnimationChanged (AnimationChanged event)
@@ -240,12 +534,14 @@ public class ExamplePlugin extends Plugin
 	@Subscribe
 	public void onCanvasSizeChanged(CanvasSizeChanged event)
 	{
+		if (!config.canvas()) return;
 		blog("CANVAS: yo someone said the canvas shifted vibes idk man");
 	}
 
 	@Subscribe
 	public void onFocusChanged(FocusChanged event)
 	{
+		if (!config.focus()) return;
 		String focus = "";
 		if (event.isFocused())
 		{
@@ -309,6 +605,7 @@ public class ExamplePlugin extends Plugin
 	@Subscribe
 	public void onMenuOptionClicked(MenuOptionClicked event)
 	{
+		if (!config.actions()) return;
 		blog("ACTION: " + event.getMenuEntry() + /*"-" */ " ||| " + event.getMenuTarget() + " ||| " + client.getMouseCanvasPosition());
 		//TODO EXPANDOPTION (big)
 	}
@@ -380,9 +677,13 @@ public class ExamplePlugin extends Plugin
 		{
 //			String info =
 			bugtip =
-					"Name: " + npc.getName() + "\n" +
-							"ID: " + npc.getId() + "\n" +
-							"Index: " + npc.getIndex() + "\n" +
+//					"Name: " + npc.getName() + "\n" +
+//							"ID: " + npc.getId() + "\n" +
+//							"Index: " + npc.getIndex() + "\n" +
+//							"Location: " + npc.getWorldLocation();
+					"Name: " + npc.getName() + "<br>" +
+							"ID: " + npc.getId() + "<br>" +
+							"Index: " + npc.getIndex() + "<br>" +
 							"Location: " + npc.getWorldLocation();
 
 //			tooltipManager.add
@@ -396,6 +697,11 @@ public class ExamplePlugin extends Plugin
 //			bugtip = ent1.toString();
 //			bugtip = ent0.toString();
 //			bugtip = ent1.toString();
+		}
+		else
+		{
+			bugtip = "";
+			bugtip = "<br>nonpc";
 		}
 
 
@@ -428,6 +734,42 @@ public class ExamplePlugin extends Plugin
 		}
 	}
 
+	@Subscribe
+	public void onActorDeath(ActorDeath e)
+	{
+		if (!config.death()) return;
+		//tdod todo also do the other dumb waty cause silly and spam :3 #mukipmoment
+//		blog("RAW-DEAD: " + e.toString() + "|" + e.getActor().getName());
+		Actor a = e.getActor();
+		String out = "RAW-DEAD: " + e.toString() + "_" + a.getName() + "|lvl" + a.getCombatLevel() + " ";
+
+		if (a instanceof NPC)
+		{
+			NPC n = (NPC) a;
+			// NPC-specific code here
+			out = out + "NPC-" + n.getId() + "|" + n.getIndex();
+
+		}
+		if (a instanceof Player)
+		{
+			Player p = (Player) a;
+			out += resolvePlayer(p);
+		}
+		blog(out);
+
+	}
+
+	@Subscribe
+	public void onHitsplatApplied(HitsplatApplied e)
+	{
+		//todo check for render somehow?
+//		return;
+		if (!config.logHitsplatApplied()) return;
+		Hitsplat hs = e.getHitsplat();
+		blog("RAW-HIT: " + e.toString());
+		blog("COOK-SPLAT: ");
+
+	}
 
 
 
@@ -860,6 +1202,11 @@ public String resolveTile(Tile tile)
 	WorldPoint point = tile.getWorldLocation();
 	out = "<" + point.getX() + "." + point.getY() + "." + point.getPlane() + ">";
 	return out;
+}
+
+public String resolvePlayer(Player p)
+{
+	return "h";
 }
 
 
