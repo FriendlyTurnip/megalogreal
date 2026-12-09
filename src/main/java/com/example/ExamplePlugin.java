@@ -1006,7 +1006,7 @@ public static String forTheLogdog;
 				);
 
 //				itemFeederGrid.add(new JLabel(forTheGlyphins[ftgLastIndex].name()));
-				String name = forTheGlyphins[ftgLastIndex-1].name;
+				String name = forTheGlyphins[ftgLastIndex-1].name; // im sorry wait how is this valid and how did it happene? oh wait ythat s not a commernt its just gray and sad oops
 				int id = forTheGlyphins[ftgLastIndex-1].id;
 				name = client.getItemDefinition(id).getName();
 				int qd = forTheGlyphins[ftgLastIndex-1].quant;
