@@ -267,7 +267,14 @@ package com.example;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.*;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.*;
@@ -275,6 +282,7 @@ import net.runelite.api.coords.WorldArea;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.*;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.widgets.WidgetInfo;
 import net.runelite.client.RuneLite;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
@@ -366,9 +374,13 @@ InventoryTracker itracker;
 
 		setuplogtab();
 
+		setupFeedPanel();
+
 		blog("blog here welcome to blog blog o/");
 
 	itracker = new InventoryTracker(client);
+
+//	itracker.pinvNow =
 //		com.example.InventoryTracker tracker;
 
 //		previnv = new ItemContainer() {
@@ -639,7 +651,12 @@ InventoryTracker itracker;
 	{
 //		blog(e.toString());
 		MenuEntry[] ent = client.getMenu().getMenuEntries();
-//		MenuEntry ent1 = ent[1];
+//		MenuEntry ent1 = ent[1]
+//
+//	// 0 oob 0 sheild +0
+//		if (ent.length == 0) {return;}
+		if (ent.length == 0) {return;} //todo uhh maybe just return after alll i guess idk
+//		;
 		MenuEntry ent1 = ent[0];
 
 		NPC npc = ent1.getNpc();
@@ -910,6 +927,15 @@ InventoryTracker itracker;
 	@Subscribe
 		public void onItemContainerChanged(ItemContainerChanged e)
 		{
+
+			screamMachine();
+
+
+			String paddingtonBun = "_______________________________________________________________";
+			String DeltaRuneList = "l";
+			String prependington = ";";
+			String newEvent = "-------------------------------\n";
+			itracker.pinvNow = itracker.scanPinv(e.getItemContainer().getItems());
 			//INV
             if (e.getContainerId() == InventoryID.INV)
 			// big g wrong again hahahhahhaha i win :<--)
@@ -917,6 +943,7 @@ InventoryTracker itracker;
 //                logArea.replaceRange("", 0, 9999);
 				//lol i figured this wopuld bug haha silly :3
 				logArea.setText("");
+//				jext.setText("");
 				// was there the whole time dubble sillysilly :3 #doublekipmoment
 
                 if (!config.ITEMWATCHDANGERCOGITEMHAZARD()) return;
@@ -926,13 +953,54 @@ InventoryTracker itracker;
                 for (int i = 0; i < 27; i++)
                 {
                     VerboseItem v = verboseItems[i];
-                    topanel += v.name + v.id + v.quant + v.slot + "\n";
+//                    topanel += v.name + v.id + v.quant + v.slot + "\n"; //  TDOO TODO STUPID BNROKE ASS LINE WHY YOU NO WORK ANYMORE GRRR ANGRY
 //                    topanel += v.name + v.id + v.quant + v.slot;
+					topanel += v.name;
+					topanel += v.id;
+					topanel += v.quant;
+					topanel += v.slot;
+					topanel += "\n";
                     //todo v.tostring
                 }
+				//BIG MONEY MONEY
+				DeltaRuneList = itracker.catchAndCompare(itracker.pinvLast, itracker.pinvNow);
 
-                logArea.append(topanel);
+				if (client.getWidget(WidgetInfo.BANK_CONTAINER) != null
+						&& !client.getWidget(WidgetInfo.BANK_CONTAINER).isHidden())
+				{
+					prependington = "⛓BANK⛓";
+				}
+				else
+				{
+					prependington = "ϕPCKTϕ";
+				}
+				//todo elseelse
+
+//                logArea.append(topanel);
+//				logArea.append(paddingtonBun);
+//				logArea.append(prependington);
+//				logArea.append(DeltaRuneList);
+
+				String out = topanel + paddingtonBun + prependington + DeltaRuneList;
+				String out2 = newEvent + DeltaRuneList;
+				logArea.append(out);
+//				jext.add(out2);
+                try {
+                    doctarmario.insertString(doctarmario.getLength(), out2, greenBold);
+                } catch (BadLocationException ex) {
+                    throw new RuntimeException(ex);
+                }
+                jext.setCaretPosition(jext.getDocument().getLength());
+//                itemFeederGrid.setCaretPosition(itemFeederGrid.getDocument().getLength());
+				scrollPaneRightSide.getVerticalScrollBar().setValue(
+						scrollPaneRightSide.getVerticalScrollBar().getMaximum()
+				);
+
                 // dont forgor to checcc for player goose lol
+
+//				itracker.pinvLast = itracker.pinvNow
+				itracker.pinvLast = itracker.scanPinv(e.getItemContainer().getItems());
+
             }
         }
 
@@ -958,7 +1026,7 @@ InventoryTracker itracker;
 		}
 	}
 
-
+	megalogsidepanel sidepanel;
 
 	JTextArea logArea = new JTextArea();
 	JTextField loginput = new JTextField();
@@ -967,7 +1035,8 @@ InventoryTracker itracker;
 	public void setuplogtab() throws IOException
 	{
 
-		/*public*/ megalogsidepanel sidepanel = new megalogsidepanel();
+//		/*public*/ megalogsidepanel sidepanel = new megalogsidepanel();
+		/*public*/ sidepanel = new megalogsidepanel();
 
 		JPanel box = new JPanel();
 		sidepanel.add(box);
@@ -1470,6 +1539,109 @@ public String resolveItem(Item i)
 	}
 
 	public String resolveForItemStander(){return "";}
+
+	public  JPanel feedpanel = new JPanel();
+	public JPanel itemFeederGrid = new JPanel();
+//		public  JTextArea jext = new JTextArea();
+		public  JTextPane jext = new JTextPane();
+		public StyledDocument doctarmario = jext.getStyledDocument();
+		public SimpleAttributeSet redBold = new SimpleAttributeSet();
+	public SimpleAttributeSet greenBold = new SimpleAttributeSet();
+
+	public JPanel doublepane = new JPanel();
+	JScrollPane scrollPaneRightSide = new JScrollPane(itemFeederGrid, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+
+	public void setupFeedPanel()
+	{
+
+		doublepane.setLayout(new BoxLayout(doublepane, BoxLayout.X_AXIS));
+		doublepane.add(feedpanel);
+//		doublepane.add(itemFeederGrid);
+
+		doctarmario = jext.getStyledDocument();
+
+		StyleConstants.setBold(redBold, true);
+		StyleConstants.setForeground(redBold, Color.RED);
+
+		StyleConstants.setBold(greenBold, true);
+		StyleConstants.setForeground(greenBold, Color.GREEN);
+		StyleConstants.setFontSize(greenBold, 24 );
+
+		JFrame overlayWindow = new JFrame("MEGALOG");
+
+//		JPanel feedpanel = new JPanel();
+		feedpanel.add(new JLabel("MEGALOG IS ALIVE"));
+
+		feedpanel.setLayout(new BoxLayout(feedpanel, BoxLayout.Y_AXIS));
+
+//		JTextArea textArea = new JTextArea();
+		JScrollPane scrollPane = new JScrollPane(jext, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+//		JScrollPane scrollPaneRightSide = new JScrollPane(itemFeederGrid, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+		feedpanel.add(scrollPane);
+//		itemFeederGrid.add(scrollPaneRightSide);
+		doublepane.add(scrollPaneRightSide);
+
+//		JTextArea jext = new JTextArea();
+		jext.setText("hi");
+		jext.setBackground(Color.gray);
+//		jext.setLineWrap(true);
+
+		feedpanel.setBackground(Color.gray);
+		feedpanel.setBackground(Color.darkGray);
+
+//		feedpanel.add(jext);
+
+//		itemFeederGrid.setLayout(new GridLayout(1, 10, 3, 3));
+		itemFeederGrid.setLayout(new GridLayout(30, 1, 3, 3));
+
+//		/*itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));
+//		itemFeederGrid.add(new JLabel("beans here"));*/
+		for (int i = 0; i < 30; i++) {
+			itemFeederGrid.add(new JLabel("pingas7"));
+		}
+
+		itemFeederGrid.setBackground(Color.black);
+
+
+
+//		overlayWindow.add(feedpanel);
+//		overlayWindow.add(sidepanel);
+		overlayWindow.add(doublepane);
+// todo funny flashy bugs lol oh and ask if can have multipanel
+		overlayWindow.setSize(300, 400);
+		overlayWindow.setLocation(100, 100);
+		overlayWindow.setAlwaysOnTop(false);
+		overlayWindow.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+		overlayWindow.setVisible(true);
+	}
+
+
+	public void screamMachine()
+	{
+		try
+		{
+			AudioInputStream audio = AudioSystem.getAudioInputStream(
+//					new File("C:/YourPath/donkeykong.wav")
+					new File("C:/project foundboard/soundclips/20251215-163946_donkey kong orgasm.wav")
+			);
+
+			Clip clip = AudioSystem.getClip();
+			clip.open(audio);
+			clip.start();
+		}
+		catch (Exception e)
+		{
+			e.printStackTrace();
+		}
+	}
 
 
 }
