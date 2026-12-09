@@ -244,4 +244,34 @@ public interface ExampleConfig extends Config
 										{
 											return false;
 										}
+										
+										@ConfigItem(
+													keyName = "doWalkTiles",
+													name = "doWalkTiles",
+													description = "output?"
+											)
+											default boolean doWalkTiles()
+											{
+												return false;
+											}
+
+											@ConfigItem(
+														keyName = "doGreenTiles",
+														name = "doGreenTiles",
+														description = "output?"
+												)
+												default boolean doGreenTiles()
+												{
+													return false;
+												}
+
+												@ConfigItem(
+															keyName = "doExistTiles",
+															name = "doExistTiles",
+															description = "output?"
+													)
+													default boolean doExistTiles()
+													{
+														return false;
+													}
 }

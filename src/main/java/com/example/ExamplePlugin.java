@@ -295,6 +295,7 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.ui.PluginPanel;
+import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.ui.overlay.tooltip.Tooltip;
 import net.runelite.client.ui.overlay.tooltip.TooltipManager;
 import net.runelite.client.util.ImageUtil;
@@ -328,12 +329,23 @@ public class ExamplePlugin extends Plugin
 //	InventoryTracker tracker = new InventoryTracker(client);
 
 	@Inject
+//	private ExampleConfig config;
+//	public ExampleConfig config;
 	private ExampleConfig config;
+
+	@Provides
+	ExampleConfig provideConfig(ConfigManager configManager)
+	{
+		return configManager.getConfig(ExampleConfig.class);
+	}
 
 	//https://youtu.be/xbgQ6xR9NbQ?t=5940 oops
 	//https://youtu.be/xbgQ6xR9NbQ?t=5940 dammit
 	@Inject
 	private TooltipManager tooltipManager;
+
+	@Inject
+	private OverlayManager overlayManager;
 
 //	@ConfigItem(
 //			keyName = "logHitsplatApplied",
@@ -386,8 +398,10 @@ public static String forTheLogdog;
 		for (int i = 0; i < 9999; i++) {
 			forTheGlyphins[i] = VerboseItem.initialize();
 		}
+		itracker = new InventoryTracker(client);
 
-	itracker = new InventoryTracker(client);
+		trailOverlay = new TrailOverlay(client, walkedTiles, config);
+		overlayManager.add(trailOverlay);
 
 //	itracker.pinvNow =
 //		com.example.InventoryTracker tracker;
@@ -403,6 +417,9 @@ public static String forTheLogdog;
 
 		fileshutinator();
 		endlogging();
+
+		overlayManager.remove(trailOverlay);
+		walkedTiles.clear();
 	}
 
 	@Subscribe
@@ -755,7 +772,7 @@ public static String forTheLogdog;
 ////			}
 ////		}
 //	}
-
+private int tileCounter = 0;
 	@Subscribe
 	public void onClientTick(ClientTick e)
 	{
@@ -768,6 +785,33 @@ public static String forTheLogdog;
 		{
 			tooltipManager.add(new Tooltip("A;LSDJ;ASJD;LASJD;LAJSD;JSAKL;DJALKSJD"));
 		}
+
+		Player player = client.getLocalPlayer();
+
+		if (player == null)
+		{
+			return;
+		}
+
+		WorldPoint point = WorldPoint.fromLocal(client, player.getLocalLocation());
+
+		if (point != null && !walkedTiles.containsKey(point) && config.doWalkTiles())
+		{
+			tileCounter++;
+			walkedTiles.put(point, tileCounter);
+		}
+//		WorldPoint point = WorldPoint.fromLocal(client, player.getLocalLocation());
+//
+//		if (point != null && walkedTiles.add(point))
+//		{
+//			tileCounter++;
+//		}
+
+//		walkedTiles.add(player.getWorldLocation());
+
+//		walkedTiles.add(
+//				WorldPoint.fromLocal(client, player.getLocalLocation())
+//		);
 	}
 
 	@Subscribe
@@ -1006,12 +1050,23 @@ public static String forTheLogdog;
 				);
 
 //				itemFeederGrid.add(new JLabel(forTheGlyphins[ftgLastIndex].name()));
-				String name = forTheGlyphins[ftgLastIndex-1].name; // im sorry wait how is this valid and how did it happene? oh wait ythat s not a commernt its just gray and sad oops
-				int id = forTheGlyphins[ftgLastIndex-1].id;
-				name = client.getItemDefinition(id).getName();
-				int qd = forTheGlyphins[ftgLastIndex-1].quant;
-				itemFeederGrid.add(new JLabel("CHANGE: " + name + "." + qd + " <> " + id + " [] " + (ftgLastIndex-1))); //todo AHA off bi 1 index to defaultedized hahah i am proud sm,ile
-				itemFeederGrid.revalidate();
+//				String name = forTheGlyphins[ftgLastIndex-1].name; // im sorry wait how is this valid and how did it happene? oh wait ythat s not a commernt its just gray and sad oops
+//				int id = forTheGlyphins[ftgLastIndex-1].id;
+//				name = client.getItemDefinition(id).getName();
+//				int qd = forTheGlyphins[ftgLastIndex-1].quant;
+//				itemFeederGrid.add(new JLabel("CHANGE: " + name + "." + qd + " <> " + id + " [] " + (ftgLastIndex-1))); //todo AHA off bi 1 index to defaultedized hahah i am proud sm,ile
+//				itemFeederGrid.revalidate();
+//				itemFeederGrid.repaint();
+				String name;
+				for (int i = ftgStartIndex; i < ftgLastIndex; i++)
+				{
+                    int id = forTheGlyphins[i].id;
+                    name = client.getItemDefinition(id).getName();
+                    int qd = forTheGlyphins[i].quant;
+                    itemFeederGrid.add(new JLabel("CHANGE: " + name + "." + qd + " <> " + id + " [] " + (i))); //todo AHA off bi 1 index to defaultedized hahah i am proud sm,ile
+                }
+
+                itemFeederGrid.revalidate();
 				itemFeederGrid.repaint();
 
                 // dont forgor to checcc for player goose lol
@@ -1023,6 +1078,23 @@ public static String forTheLogdog;
         }
 
 
+//	private final Set<WorldPoint> walkedTiles = new LinkedHashSet<>();
+private final Map<WorldPoint, Integer> walkedTiles = new LinkedHashMap<>();
+//	private int tileCounter = 0;
+	private TrailOverlay trailOverlay;
+
+//	@Subscribe
+//	public void onGameTick(GameTick event)
+//	{
+//		Player player = client.getLocalPlayer();
+//
+//		if (player == null)
+//		{
+//			return;
+//		}
+//
+//		walkedTiles.add(player.getWorldLocation());
+//	}
 
 
 
@@ -1030,8 +1102,10 @@ public static String forTheLogdog;
 
 
 
-	@Provides
-	ExampleConfig provideConfig(ConfigManager configManager){return configManager.getConfig(ExampleConfig.class);}
+
+
+//	@Provides
+//	ExampleConfig provideConfig(ConfigManager configManager){return configManager.getConfig(ExampleConfig.class);}
 
 
 
