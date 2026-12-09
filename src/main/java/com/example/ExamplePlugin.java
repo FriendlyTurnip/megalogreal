@@ -361,6 +361,10 @@ public class ExamplePlugin extends Plugin
 
 
 InventoryTracker itracker;
+public static VerboseItem[] forTheGlyphins;
+public  static int ftgLastIndex = 0;
+public  static int ftgStartIndex = 0;
+public static String forTheLogdog;
 
 
 	@Override
@@ -377,6 +381,11 @@ InventoryTracker itracker;
 		setupFeedPanel();
 
 		blog("blog here welcome to blog blog o/");
+
+		forTheGlyphins = new  VerboseItem[9999];
+		for (int i = 0; i < 9999; i++) {
+			forTheGlyphins[i] = VerboseItem.initialize();
+		}
 
 	itracker = new InventoryTracker(client);
 
@@ -681,71 +690,71 @@ InventoryTracker itracker;
 	}
 
 	public  String bugtip = ";";
-	@Subscribe
-	public void onMenuEntryAdded(MenuEntryAdded e)
-	{
-//		blog(e.toString());
-
-//		blog(e.toString());
-		MenuEntry[] ent = client.getMenu().getMenuEntries();
-//		MenuEntry ent1 = ent[1];
-		MenuEntry ent1 = ent[0];
-
-//		NPC npc = ent1.getNpc();
-        NPC npc = null;
-        try {
-            npc = ent[2].getNpc();
-        } catch (Exception ex) {
-//            throw new RuntimeException(ex);
-			//TODO MMMMMM YUMMMMY EXCEMPTIONS
-        }
-
-        if (npc != null)
-		{
-//			String info =
-			bugtip =
-//					"Name: " + npc.getName() + "\n" +
-//							"ID: " + npc.getId() + "\n" +
-//							"Index: " + npc.getIndex() + "\n" +
-//							"Location: " + npc.getWorldLocation();
-					"Name: " + npc.getName() + "<br>" +
-							"ID: " + npc.getId() + "<br>" +
-							"Index: " + npc.getIndex() + "<br>" +
-							"Location: " + npc.getWorldLocation();
-
-//			tooltipManager.add
-//					(
-//					new Tooltip("Goblin | ID: 123 | Index: 47")
-//					new Tooltip(info)
-//					tooltipManager.add(new Tooltip("Hello!"))
-//					new Tooltip("Hello!")
-//							new Tooltip(info)
-//					);
-//			bugtip = ent1.toString();
-//			bugtip = ent0.toString();
-//			bugtip = ent1.toString();
-		}
-		else
-		{
-			bugtip = "";
-			bugtip = "<br>nonpc";
-		}
-
-
-
-//		@Subscribe
-//		public void onMenuEntryAdded(MenuEntryAdded e)
+//	@Subscribe
+//	public void onMenuEntryAdded(MenuEntryAdded e)
+//	{
+////		blog(e.toString());
+//
+////		blog(e.toString());
+//		MenuEntry[] ent = client.getMenu().getMenuEntries();
+////		MenuEntry ent1 = ent[1];
+//		MenuEntry ent1 = ent[0];
+//
+////		NPC npc = ent1.getNpc();
+//        NPC npc = null;
+//        try {
+//            npc = ent[2].getNpc();
+//        } catch (Exception ex) {
+////            throw new RuntimeException(ex);
+//			//TODO MMMMMM YUMMMMY EXCEMPTIONS
+//        }
+//
+//        if (npc != null)
 //		{
-//			MenuEntry[] ent = client.getMenu().getMenuEntries();
+////			String info =
+//			bugtip =
+////					"Name: " + npc.getName() + "\n" +
+////							"ID: " + npc.getId() + "\n" +
+////							"Index: " + npc.getIndex() + "\n" +
+////							"Location: " + npc.getWorldLocation();
+//					"Name: " + npc.getName() + "<br>" +
+//							"ID: " + npc.getId() + "<br>" +
+//							"Index: " + npc.getIndex() + "<br>" +
+//							"Location: " + npc.getWorldLocation();
 //
-//			bugtip = "Entries: " + ent.length;
-//
-//			for (int i = 0; i < ent.length; i++)
-//			{
-//				bugtip += /*"\n"*/ "<br>" + i + ": " + ent[i].toString();
-//			}
+////			tooltipManager.add
+////					(
+////					new Tooltip("Goblin | ID: 123 | Index: 47")
+////					new Tooltip(info)
+////					tooltipManager.add(new Tooltip("Hello!"))
+////					new Tooltip("Hello!")
+////							new Tooltip(info)
+////					);
+////			bugtip = ent1.toString();
+////			bugtip = ent0.toString();
+////			bugtip = ent1.toString();
 //		}
-	}
+//		else
+//		{
+//			bugtip = "";
+//			bugtip = "<br>nonpc";
+//		}
+//
+//
+//
+////		@Subscribe
+////		public void onMenuEntryAdded(MenuEntryAdded e)
+////		{
+////			MenuEntry[] ent = client.getMenu().getMenuEntries();
+////
+////			bugtip = "Entries: " + ent.length;
+////
+////			for (int i = 0; i < ent.length; i++)
+////			{
+////				bugtip += /*"\n"*/ "<br>" + i + ": " + ent[i].toString();
+////			}
+////		}
+//	}
 
 	@Subscribe
 	public void onClientTick(ClientTick e)
@@ -995,6 +1004,15 @@ InventoryTracker itracker;
 				scrollPaneRightSide.getVerticalScrollBar().setValue(
 						scrollPaneRightSide.getVerticalScrollBar().getMaximum()
 				);
+
+//				itemFeederGrid.add(new JLabel(forTheGlyphins[ftgLastIndex].name()));
+				String name = forTheGlyphins[ftgLastIndex-1].name;
+				int id = forTheGlyphins[ftgLastIndex-1].id;
+				name = client.getItemDefinition(id).getName();
+				int qd = forTheGlyphins[ftgLastIndex-1].quant;
+				itemFeederGrid.add(new JLabel("CHANGE: " + name + "." + qd + " <> " + id + " [] " + (ftgLastIndex-1))); //todo AHA off bi 1 index to defaultedized hahah i am proud sm,ile
+				itemFeederGrid.revalidate();
+				itemFeederGrid.repaint();
 
                 // dont forgor to checcc for player goose lol
 
@@ -1592,17 +1610,18 @@ public String resolveItem(Item i)
 //		feedpanel.add(jext);
 
 //		itemFeederGrid.setLayout(new GridLayout(1, 10, 3, 3));
-		itemFeederGrid.setLayout(new GridLayout(30, 1, 3, 3));
+//		itemFeederGrid.setLayout(new GridLayout(30, 1, 3, 3));
+		itemFeederGrid.setLayout(new GridLayout(0, 1, 3, 3));
 
-//		/*itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));
-//		itemFeederGrid.add(new JLabel("beans here"));*/
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
+		itemFeederGrid.add(new JLabel("beans here"));
 		for (int i = 0; i < 30; i++) {
 			itemFeederGrid.add(new JLabel("pingas7"));
 		}

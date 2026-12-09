@@ -135,8 +135,11 @@ public class InventoryTracker
 
     public String superComputeSolveMatrixItemDeltaHunterResolverGPTEdition(VerboseItem[] before, VerboseItem[] after)
     {
+        //tddo todo may god have peace onm my soul as i try to reowrk even a smidgen of this :pray-intense:
+
         String out1 = "";
         VerboseItem[] delta = new VerboseItem[27];
+        ExamplePlugin.ftgStartIndex = ExamplePlugin.ftgLastIndex;
       //do magic
 
 
@@ -175,6 +178,15 @@ public class InventoryTracker
                                 .append(" | Slot: ")
                                 .append(i)
                                 .append("\n");
+
+//                                int qdelta = newItem.quant - oldItem.quant;
+//                                int qdelta = oldItem.quant - newItem.quant;
+                        //nvmd it was right the first time lol
+                                int qdelta = newItem.quant - oldItem.quant;
+
+                                ExamplePlugin.forTheGlyphins[ExamplePlugin.ftgLastIndex] = new VerboseItem(newItem.id, newItem.quant, -999, false); //omg u didnt even use the var u summy lolasiodsakjdh
+                                ExamplePlugin.forTheGlyphins[ExamplePlugin.ftgLastIndex] = new VerboseItem(newItem.id, qdelta, -999, false);
+                                ExamplePlugin.ftgLastIndex ++;
                     }
                 }
             }
@@ -236,6 +248,10 @@ public class InventoryTracker
                         .append(" | Slot: ")
                         .append(i)
                         .append("\n");
+
+//                ExamplePlugin.forTheGlyphins[ExamplePlugin.ftgLastIndex] = new VerboseItem((item.id * -1), item.quant, -999, false); //todo you morron lol
+                ExamplePlugin.forTheGlyphins[ExamplePlugin.ftgLastIndex] = new VerboseItem(item.id, (item.quant * -1), -999, false);
+                ExamplePlugin.ftgLastIndex ++;
             }
 
             // PHASE 4: Items that appeared.
@@ -253,6 +269,9 @@ public class InventoryTracker
                         .append(" | Slot: ")
                         .append(i)
                         .append("\n");
+
+                ExamplePlugin.forTheGlyphins[ExamplePlugin.ftgLastIndex] = new VerboseItem(item.id, item.quant, -999, false);
+                ExamplePlugin.ftgLastIndex ++;
             }
 
             return out2.toString();
